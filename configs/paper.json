@@ -1,0 +1,181 @@
+{
+  "retention": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "random_seeds": [
+    42,
+    43,
+    44
+  ],
+  "embedding": {
+    "model": "intfloat/e5-large-v2",
+    "revision": "f169b11e22de13617baa190a028a32f3493550b6",
+    "prefix": "query: ",
+    "max_length": 512,
+    "batch_size": 32
+  },
+  "qwen": {
+    "model": "Qwen/Qwen2.5-32B-Instruct",
+    "dtype": "bfloat16",
+    "tensor_parallel_size": 2,
+    "gpu_memory_utilization": 0.88,
+    "max_num_seqs": 32,
+    "max_num_batched_tokens": 4096,
+    "enforce_eager": true,
+    "disable_custom_all_reduce": true,
+    "enable_prefix_caching": true,
+    "distributed_executor_backend": "mp",
+    "seed": 42
+  },
+  "deepseek": {
+    "model": "deepseek-flash",
+    "base_url": "https://api.deepseek.com",
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    }
+  },
+  "datasets": {
+    "CrowdWSA": {
+      "prompt": "The following candidates are English translations of the same\nJapanese sentence.\n\nReconstruct the intended meaning from these translations and\nproduce one natural, accurate English sentence.\n\nPreserve important details such as names, numbers, and negation.\nReturn only the final English translation.\n\nCandidates:\n{candidate_list}",
+      "max_tokens": 128,
+      "context_length": 4096,
+      "source_max_tokens": 256,
+      "source_prompt": "Translate the Japanese text into one natural English sentence. Preserve its meaning, names, numbers, and negation. Output only the English translation, without explanation.\n\nJapanese: {input}",
+      "random_seed_file": "crowdwsa_random_seeds.json",
+      "source_context_length": 2048
+    },
+    "E2E": {
+      "prompt": "The following candidates are descriptions of the same restaurant.\n\nReconstruct the intended information from these descriptions and produce one natural, accurate English restaurant description.\n\nPreserve important details such as names, numbers, and negation. Use only information supported by the candidate descriptions. Return only the final description, without a title, bullet points, or explanation.\n\nCandidates:\n{candidate_list}",
+      "max_tokens": 1024,
+      "context_length": 16384,
+      "source_max_tokens": 1024,
+      "source_prompt": "Write a natural English restaurant description that expresses all information in the following meaning representation.\nPreserve every attribute and value, including names, numbers, and negation. Do not add facts not specified in the meaning representation.\nOutput only the description, without a title, bullet points, or explanation.\n\nMeaning representation:\n{input}",
+      "source_context_length": 4096
+    }
+  },
+  "comet": {
+    "model": "Unbabel/wmt22-comet-da",
+    "revision": "2760a223ac957f30acfb18c8aa649b01cf1d75f2",
+    "batch_size": 64
+  },
+  "source_models": [
+    {
+      "name": "Qwen2.5-7B-Instruct",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "control_prefix": "",
+      "template_kwargs": {},
+      "dtype": {
+        "CrowdWSA": "float16",
+        "E2E": "bfloat16"
+      }
+    },
+    {
+      "name": "Llama-3.1-8B-Instruct",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "control_prefix": "",
+      "template_kwargs": {},
+      "dtype": {
+        "CrowdWSA": "float16",
+        "E2E": "bfloat16"
+      }
+    },
+    {
+      "name": "deepseek-llm-7b-chat",
+      "model": "deepseek-ai/deepseek-llm-7b-chat",
+      "control_prefix": "",
+      "template_kwargs": {},
+      "dtype": {
+        "CrowdWSA": "float16",
+        "E2E": "bfloat16"
+      }
+    },
+    {
+      "name": "Mistral-7B-Instruct-v0.3",
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "control_prefix": "",
+      "template_kwargs": {},
+      "dtype": {
+        "CrowdWSA": "float16",
+        "E2E": "bfloat16"
+      }
+    },
+    {
+      "name": "granite-3.3-8b-instruct",
+      "model": "ibm-granite/granite-3.3-8b-instruct",
+      "control_prefix": "",
+      "template_kwargs": {},
+      "dtype": {
+        "CrowdWSA": "float16",
+        "E2E": "bfloat16"
+      }
+    },
+    {
+      "name": "gemma-2-9b-it",
+      "model": "google/gemma-2-9b-it",
+      "control_prefix": "",
+      "template_kwargs": {},
+      "dtype": {
+        "CrowdWSA": "bfloat16",
+        "E2E": "bfloat16"
+      }
+    },
+    {
+      "name": "Phi-3-small-8k-instruct",
+      "model": "microsoft/Phi-3-small-8k-instruct",
+      "control_prefix": "",
+      "template_kwargs": {},
+      "dtype": {
+        "CrowdWSA": "bfloat16",
+        "E2E": "bfloat16"
+      }
+    },
+    {
+      "name": "Hunyuan-7B-Instruct",
+      "model": "tencent/Hunyuan-7B-Instruct",
+      "control_prefix": "/no_think\n",
+      "template_kwargs": {
+        "enable_thinking": false
+      },
+      "dtype": {
+        "CrowdWSA": "bfloat16",
+        "E2E": "bfloat16"
+      }
+    },
+    {
+      "name": "glm-4-9b-chat",
+      "model": "THUDM/glm-4-9b-chat",
+      "control_prefix": "",
+      "template_kwargs": {},
+      "dtype": {
+        "CrowdWSA": "bfloat16",
+        "E2E": "bfloat16"
+      }
+    }
+  ],
+  "source_generation": {
+    "engine": {
+      "quantization": null,
+      "seed": 42,
+      "tensor_parallel_size": 1,
+      "gpu_memory_utilization": 0.7,
+      "max_num_seqs": 8,
+      "max_num_batched_tokens": 4096,
+      "enforce_eager": true,
+      "generation_config": "vllm",
+      "disable_log_stats": true
+    },
+    "sampling": {
+      "temperature": 0,
+      "seed": 42,
+      "n": 1,
+      "top_p": 1.0,
+      "top_k": -1,
+      "repetition_penalty": 1.0,
+      "skip_special_tokens": false
+    },
+    "batch_size": 8
+  }
+}

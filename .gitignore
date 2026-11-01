@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+data/
+answers/
+cache/
+models/
+outputs/
+vendor/
+*.npy
+*.npz
+*.safetensors
+*.ckpt
